@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>1win · Concepts</title>
+<meta property="og:title" content="1win · Concepts"><meta property="og:image" content="https://callierounds.com/1win-concepts/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050507;color:#fff;font-family:"Inter Tight",Helvetica,Arial,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+header{padding:34px 5vw 0}header img{height:24px;display:block}
+h1{padding:7vh 5vw 2vh;font-weight:200;font-size:clamp(40px,6vw,88px);line-height:1}
+h1 span{background:linear-gradient(90deg,#fff,#8cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:0 5vw 5vh;max-width:720px;font-size:clamp(17px,1.6vw,22px);line-height:1.45;color:rgba(255,255,255,.8);padding-left:18px;border-left:2px solid #1479FF;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:22px;padding:0 5vw 10vh}
+.card{display:block;color:#fff;text-decoration:none}
+.cover{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#111}
+.cover .cv{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .cv{transform:scale(1.04)}a.card:focus-visible .cover{outline:2px solid #1479FF;outline-offset:3px}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,5,7,.85) 0%,rgba(5,5,7,0) 45%)}
+.meta{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.meta b{font-weight:300;font-size:clamp(24px,2.4vw,34px);line-height:1.05}
+.who{display:flex;align-items:center;gap:9px;font-size:16px;color:rgba(255,255,255,.85);white-space:nowrap}
+.who img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.4)}
+.soon{cursor:default}.soon .cv{filter:grayscale(1) brightness(.5)}.soon .meta{opacity:.6}
+.tag{display:none;position:absolute;top:18px;left:22px;z-index:2;font-size:14px;padding:7px 14px;border-radius:99px;background:rgba(5,5,7,.7);border:1px solid rgba(255,255,255,.3)}.soon .tag{display:block}
+@media(max-width:640px){.meta{gap:8px;left:16px;bottom:14px}.tag{left:16px;top:14px}.grid{gap:14px}}
+</style></head><body>
+<header><img src="assets/1win.png" alt="1win"></header>
+<h1>Five <span>concepts.</span></h1>
+<p class="sub">Every concept comes with a suggested lead creator. Just like Poker in the Sky, 1win can switch in whichever creators they want.</p>
+<main class="grid" id="g"></main>
+<script>
+// [title, suggested creator, link, finished?]. An unfinished one stays gray and turns on by itself once its page is live.
+const D=[
+['Walk the Plank','Freddy Chase','1win-walk-the-plank',1],
+['The Backyard Dream','Callie Rounds','1win-backyard-dream',1],
+['Guests of Honor','Cora Schwan','1win-guests-of-honor',1],
+['Zip Line to Paradise','Salah Brooks','1win-zip-line-to-paradise',1],
+["Don't Look Down",'Shelby Robins','1win-dont-look-down',0,'assets/soon-dont-look-down.jpg','assets/soon-lead.jpg']];
+const g=document.getElementById('g');
+D.forEach(([t,c,s,ok,cover,face])=>{
+ const u='https://callierounds.com/'+s+'/',el=document.createElement(ok?'a':'div');el.className='card'+(ok?'':' soon');
+ const open=e=>{e.href=u;e.target='_blank';e.rel='noopener'};if(ok)open(el);else el.setAttribute('aria-disabled','true');
+ el.innerHTML=`<div class="cover"><img class="cv" alt="${t}" src="${cover||u+'assets/og.jpg'}"><span class="tag">Coming soon</span><div class="meta"><b>${t}</b><span class="who"><img alt="" src="${face||u+'assets/'+(s.includes('plank')?'freddy':'lead')+'-ig.jpg'}">with ${c}</span></div></div>`;
+ g.appendChild(el);
+ // cover and creator picture follow the deck itself, so a changed deck updates its card
+ fetch('/'+s+'/',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(h=>{
+  const d=new DOMParser().parseFromString(h,'text/html'),src=q=>{const v=d.querySelector(q)?.getAttribute('src');return v&&new URL(v,u).href};
+  let k=el;if(!ok){k=document.createElement('a');k.className='card';open(k);k.append(...el.childNodes);k.querySelector('.tag').remove();el.replaceWith(k)}
+  const v=src('#hero .bg img'),r=src('#hero .ring img');if(v){const i=new Image;i.onload=()=>k.querySelector('.cv').src=v;i.src=v}if(r)k.querySelector('.who img').src=r;
+ }).catch(()=>{});
+});
+</script></body></html>
